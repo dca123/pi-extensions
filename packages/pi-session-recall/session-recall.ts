@@ -907,9 +907,9 @@ export default function sessionRecallExtension(pi: ExtensionAPI) {
 			}
 
 			try {
-				const apiKey = await ctx.modelRegistry.getApiKey(queryModel);
-				if (!apiKey) {
-					return errorResult(`Error resolving model auth: no API key found for ${queryModel.provider}`);
+				const auth = await ctx.modelRegistry.getApiKeyAndHeaders(queryModel);
+				if (!auth.ok) {
+					return errorResult(`Error resolving model auth: ${auth.error}`);
 				}
 
 				const contextNote = wasWindowed
@@ -930,7 +930,7 @@ export default function sessionRecallExtension(pi: ExtensionAPI) {
 				const response = await complete(
 					queryModel,
 					{ systemPrompt: QUERY_SYSTEM_PROMPT, messages: [userMessage] },
-					{ apiKey, signal },
+					{ apiKey: auth.apiKey, headers: auth.headers, signal },
 				);
 
 				if (response.stopReason === "aborted") {
