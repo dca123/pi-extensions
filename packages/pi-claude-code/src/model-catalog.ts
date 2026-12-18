@@ -102,7 +102,7 @@ function fallbackModel(info: DiscoveredClaudeModel, id: string): ClaudeCodeModel
     : undefined;
   return {
     id,
-    name: `${info.displayName} (Claude Code)`,
+    name: `${info.displayName} (Claude Code: ${info.resolvedModel || id})`,
     api: API_ID,
     provider: PROVIDER_ID,
     baseUrl: "process://claude-code",

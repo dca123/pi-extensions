@@ -50,7 +50,9 @@ test("maps discovered aliases to stable canonical Pi model ids", () => {
     xhigh: "xhigh",
     max: "max",
   });
+});
 
+test("displays the resolved model ID when Pi has no built-in model metadata", () => {
   const future = modelFromDiscovery({
     value: "future",
     resolvedModel: "claude-future-1",
@@ -58,5 +60,6 @@ test("maps discovered aliases to stable canonical Pi model ids", () => {
     description: "A newly available model",
   });
   assert.equal(future.id, "claude-future-1");
+  assert.match(future.name, /claude-future-1/u);
   assert.equal(future.cost.input, 0);
 });

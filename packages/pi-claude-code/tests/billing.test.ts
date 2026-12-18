@@ -102,7 +102,7 @@ for await (const line of input) {
       systemPrompt: "system",
       manifest: [],
       extraBody: { tools: [] },
-      env: { PI_CLAUDE_CODE_COMMAND: executable, ...env },
+      env: { PI_CLAUDE_CODE_COMMAND: executable, [ALLOW_USAGE_CREDITS_ENV]: "0", ...env },
       timeoutMs: 5_000,
     });
 
